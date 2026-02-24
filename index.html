@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Boards Support</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffd7ef, #fff7fd);
+            font-family: "Georgia", serif;
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        button {
+            background: #ff6fa9;
+            color: #fff;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+            box-shadow: 0 0 12px rgba(255, 120, 160, 0.4);
+        }
+
+        button:hover {
+            background: #e25790;
+            box-shadow: 0 0 20px rgba(255, 120, 160, 0.6);
+        }
+
+        #step2, #openLetter, #letterBox, #glowHeart {
+            display: none;
+        }
+
+        #letterBox {
+            background: #ffffffd9;
+            padding: 30px;
+            width: 80%;
+            max-width: 520px;
+            border: 2px solid #ffc7dd;
+            border-radius: 10px;
+            box-shadow: 0 0 22px rgba(255, 150, 190, 0.4);
+            margin-top: 25px;
+            font-size: 18px;
+            text-align: left;
+            line-height: 1.6;
+            animation: fadeIn 0.7s ease-in-out forwards;
+            backdrop-filter: blur(4px);
+            white-space: pre-line;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(15px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* confetti emojis */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            font-size: 22px;
+            animation: fall 5s linear infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes fall {
+            0% {transform: translateY(-10px);}
+            100% {transform: translateY(110vh);}
+        }
+
+        /* glowing heart */
+        #glowHeart {
+            font-size: 60px;
+            margin-top: 20px;
+            animation: pulse 1.4s infinite ease-in-out;
+            text-shadow: 0 0 20px #ff98c9, 0 0 35px #ff69b4;
+        }
+
+        @keyframes pulse {
+            0% {transform: scale(1); opacity: 0.8;}
+            50% {transform: scale(1.3); opacity: 1;}
+            100% {transform: scale(1); opacity: 0.8;}
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <button onclick="startStep2()">Boards ki tension ho rhi hai?</button>
+
+        <button id="step2" onclick="startOpen()">koi baat nhi, main hu na cheer karne ke liye… ik thoda cringe hai but kya kar sakte hain tumhe accha mehsoos karwane ke liye kuch bhi</button>
+
+        <button id="openLetter" onclick="showLetter()">Open</button>
+
+        <div id="letterBox"></div>
+
+        <div id="glowHeart">💖</div>
+    </div>
+
+    <script>
+        function confettiRain() {
+            const emojis = ["💖", "✨", "💕", "🌟", "💗", "💓"];
+            const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+
+            const span = document.createElement("span");
+            span.classList.add("confetti");
+            span.textContent = emoji;
+            span.style.left = Math.random() * window.innerWidth + "px";
+            span.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(span);
+
+            setTimeout(() => span.remove(), 6000);
+        }
+
+        setInterval(confettiRain, 400);
+
+        function startStep2() {
+            document.getElementById("step2").style.display = "inline-block";
+        }
+
+        function startOpen() {
+            document.getElementById("openLetter").style.display = "inline-block";
+        }
+
+        function showLetter() {
+            const text = `Hey… before you go into your science exam, just remember this:
+I believe in you with my whole heart. You’ve studied so well,
+put in so much effort, and I’ve watched you push through every tough moment.
+Jitna padha hai, honestly, it’s more than enough. Tum waise bhi phod ke aoge.
+
+So no overthinking, okay? Just breathe. Trust your mind the way I trust you.
+Your determination is something I genuinely admire, and it makes me so proud to call you mine.
+Go slay it, topper. I’m cheering for you and sending all the good vibes your way.
+I love you. 💛🌟`;
+
+            const box = document.getElementById("letterBox");
+            box.style.display = "block";
+            box.innerHTML = "";
+
+            let i = 0;
+
+            function typeWriter() {
+                if (i < text.length) {
+                    box.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 28);
+                }
+            }
+
+            typeWriter();
+
+            // show glowing heart after message begins typing
+            setTimeout(() => {
+                document.getElementById("glowHeart").style.display = "block";
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
